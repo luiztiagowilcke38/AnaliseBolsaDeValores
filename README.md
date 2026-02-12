@@ -14,24 +14,24 @@ O projeto utiliza uma abordagem híbrida combinando:
 
 1.  **Análise de Séries Temporais Clássica**:
     *   **ARIMA (AutoRegressive Integrated Moving Average)**:
-        $$ \phi(B)(1-B)^d y_t = \theta(B)\epsilon_t $$
+        $\phi(B)(1-B)^d y_t = \theta(B)\epsilon_t$
     *   **Suavização Exponencial (Holt-Winters)**: Para capturar tendências e sazonalidades.
 
 2.  **Modelos Estocásticos (Cálculo de Itô)**:
     *   **Movimento Browniano Geométrico (GBM)**:
         O modelo padrão para preços de ativos, assumindo log-normalidade.
-        $$ dS_t = \mu S_t dt + \sigma S_t dW_t $$
+        $dS_t = \mu S_t dt + \sigma S_t dW_t$
         Solução analítica utilizada nas simulações:
-        $$ S_t = S_0 \exp\left( (\mu - \frac{1}{2}\sigma^2)t + \sigma W_t \right) $$
+        $S_t = S_0 \exp\left( (\mu - \frac{1}{2}\sigma^2)t + \sigma W_t \right)$
 
     *   **Modelo de Ornstein-Uhlenbeck (Reversão à Média)**:
         Utilizado para modelar processos que tendem a voltar a uma média de longo prazo.
-        $$ dx_t = \theta (\mu - x_t) dt + \sigma dW_t $$
+        $dx_t = \theta (\mu - x_t) dt + \sigma dW_t$
 
     *   **Modelo de Heston (Volatilidade Estocástica)**:
         Considera que a volatilidade não é constante, mas segue seu próprio processo estocástico correlacionado com o preço.
-        $$ dS_t = \mu S_t dt + \sqrt{v_t} S_t dW_t^S $$
-        $$ dv_t = \kappa (\theta - v_t) dt + \xi \sqrt{v_t} dW_t^v $$
+        $dS_t = \mu S_t dt + \sqrt{v_t} S_t dW_t^S$
+        $dv_t = \kappa (\theta - v_t) dt + \xi \sqrt{v_t} dW_t^v$
         Com correlação $d\langle W^S, W^v \rangle_t = \rho dt$.
 
 3.  **Simulação de Monte Carlo**:
